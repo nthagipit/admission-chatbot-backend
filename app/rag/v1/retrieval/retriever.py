@@ -5,7 +5,7 @@ from sqlalchemy import func, or_, case
 from sqlalchemy.orm import Session
 
 from app.db.base import get_db
-from app.rag.ingestion.embedding import embedder
+from app.rag.v1.embedding.embedding import embedder
 from app.models.knowledge_document_model import KnowledgeDocument
 from app.models.document_chunk_model import DocumentChunk
 
@@ -309,6 +309,45 @@ def calculate_rerank_adjustment(
     return adjustment, reason_str
 
 
+def normalize_chunk_content(text: str) -> str:
+    """
+    Chuẩn hóa nội dung chunk để so sánh trùng lặp:
+    - Bỏ các dòng header ngữ cảnh (Phan: ... | Trang: ...)
+    - Chuyển về chữ thường, gộp khoảng trắng liên tiếp
+    """
+    if not text:
+        return ""
+    lines = [
+        l.strip()
+        for l in text.split("\n")
+        if l.strip() and not l.strip().startswith("Phan:")
+    ]
+    return re.sub(r"\s+", " ", " ".join(lines).lower()).strip()
+
+
+def is_content_duplicate(text1_norm: str, text2_norm: str, threshold: float = 0.90) -> bool:
+    """
+    Kiểm tra 2 nội dung đã chuẩn hóa có phải là bản sao của nhau hay không:
+    - Khớp hoàn toàn (exact match) -> True
+    - Nếu độ dài quá chênh lệch (< 80%) -> False
+    - Jaccard similarity trên tập từ >= threshold (mặc định 0.90) -> True
+    """
+    if not text1_norm or not text2_norm:
+        return False
+    if text1_norm == text2_norm:
+        return True
+    len1, len2 = len(text1_norm), len(text2_norm)
+    if min(len1, len2) / max(len1, len2) < 0.80:
+        return False
+    words1 = set(text1_norm.split())
+    words2 = set(text2_norm.split())
+    if not words1 or not words2:
+        return False
+    intersection = len(words1 & words2)
+    union = len(words1 | words2)
+    return (intersection / union) >= threshold
+
+
 def search_similar_chunks(
     query: str,
     db: Session,
@@ -340,6 +379,7 @@ def search_similar_chunks(
         )
         .join(KnowledgeDocument, DocumentChunk.document_id == KnowledgeDocument.id)
         .filter(KnowledgeDocument.status == "COMPLETED")
+        .filter(KnowledgeDocument.enabled == True)
     )
     if document_id:
         vector_query = vector_query.filter(DocumentChunk.document_id == document_id)
@@ -401,6 +441,7 @@ def search_similar_chunks(
             db.query(DocumentChunk, KnowledgeDocument.title)
             .join(KnowledgeDocument, DocumentChunk.document_id == KnowledgeDocument.id)
             .filter(KnowledgeDocument.status == "COMPLETED")
+            .filter(KnowledgeDocument.enabled == True)
             .filter(or_(*keyword_filters))
         )
         if document_id:
@@ -541,7 +582,56 @@ def search_similar_chunks(
             logger.debug("       Preview: %.160s", rc["content"].replace("\n", " ↵ "))
         logger.debug("═" * 78)
 
-    return reranked[:top_k]
+    # 9. Cross-Document Deduplication & Citation Merging (Case 2 & Case 8)
+    # Loại bỏ chunk bị trùng lặp nội dung giữa các tài liệu, đồng thời gộp nguồn
+    # (citations) của các chunk bị loại vào chunk giữ lại để không mất dấu dẫn chứng.
+    deduplicated_chunks: list[dict] = []
+    norm_content_list: list[str] = []
+
+    for cand in reranked:
+        # Chuẩn hóa citation ban đầu của ứng viên
+        doc_title = cand.get("document_title") or "Tài liệu tuyển sinh"
+        doc_id = cand.get("document_id")
+        page_num = cand.get("page_number")
+        source_pages = cand.get("source_pages") or ([page_num] if page_num is not None else [])
+        section = cand.get("section")
+        initial_citation = {
+            "document_id": doc_id,
+            "document_title": doc_title,
+            "page_number": page_num,
+            "source_pages": source_pages,
+            "section": section,
+        }
+
+        # Nếu cand chưa có list citations, tạo mới
+        if "citations" not in cand:
+            cand["citations"] = [initial_citation]
+
+        cand_norm = normalize_chunk_content(cand.get("content", ""))
+        is_dup = False
+
+        for existing_cand, existing_norm in zip(deduplicated_chunks, norm_content_list):
+            if is_content_duplicate(cand_norm, existing_norm):
+                is_dup = True
+                # Gộp citation của chunk trùng vào chunk chính đã được chọn
+                existing_citations = existing_cand.setdefault("citations", [])
+                for cit in cand["citations"]:
+                    # Tránh thêm citation trùng lặp hoàn toàn
+                    cit_key = (cit.get("document_title"), tuple(cit.get("source_pages") or []))
+                    if not any(
+                        (ec.get("document_title"), tuple(ec.get("source_pages") or [])) == cit_key
+                        for ec in existing_citations
+                    ):
+                        existing_citations.append(cit)
+                break
+
+        if not is_dup:
+            deduplicated_chunks.append(cand)
+            norm_content_list.append(cand_norm)
+            if len(deduplicated_chunks) >= top_k:
+                break
+
+    return deduplicated_chunks
 
 
 if __name__ == "__main__":

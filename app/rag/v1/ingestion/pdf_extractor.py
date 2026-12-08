@@ -160,6 +160,11 @@ def extract_table_blocks(page, page_number: int) -> list[dict[str, Any]]:
         row_metadata = []
         for r_idx, r in enumerate(rows_normalized):
             is_hdr = (r_idx == 0)
+            # Phát hiện hàng sub-header đa tầng (bỏ qua khoảng trắng/xuống dòng thừa)
+            if r_idx == 1 and len(rows_normalized) > 1:
+                r_text = " ".join(" ".join(r).split()).lower()
+                if any(k in r_text for k in ("số lượng", "số nhập học", "điểm trúng tuyển", "chỉ tiêu", "thang điểm")):
+                    is_hdr = True
             stt = r[0].strip() if r else ""
             row_metadata.append({
                 "row_index": r_idx,
@@ -593,6 +598,13 @@ def merge_wrapped_table_rows(rows: list[list[str]]) -> list[list[str]]:
         if row_idx == 0:
             result.append(row_padded)
             continue
+
+        # Nếu hàng 1 là sub-header (chứa 'số lượng', 'điểm trúng tuyển'...) -> Không gộp vào hàng 0
+        if row_idx == 1 and not row_padded[0].strip():
+            row_text = " ".join(row_padded).lower()
+            if any(k in row_text for k in ("số lượng", "số nhập học", "điểm trúng tuyển", "chỉ tiêu", "thang điểm")):
+                result.append(row_padded)
+                continue
 
         stt = row_padded[0].strip()
 

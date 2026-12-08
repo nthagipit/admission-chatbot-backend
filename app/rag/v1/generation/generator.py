@@ -1,7 +1,7 @@
 import logging
 from typing import Any
-from app.rag.generation.prompts import CONTEXT_PROMPT
-from app.rag.generation.llm_builder import llm_builder, llm_fast_builder
+from app.rag.v1.generation.prompts import CONTEXT_PROMPT
+from app.rag.v1.generation.llm_builder import llm_builder, llm_fast_builder
 
 logger = logging.getLogger(__name__)
 
@@ -54,25 +54,46 @@ def format_context(chunks: list[dict[str, Any]]) -> str:
 def extract_citations(chunks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
     Trích xuất danh sách nguồn không trùng lặp (document_title, page_number, source_pages, section).
+    Hỗ trợ merged citations từ quá trình cross-document deduplication trong retriever.
     """
     citations = []
     seen = set()
+
     for chunk in chunks:
-        doc_title = chunk.get("document_title") or "Tài liệu tuyển sinh"
-        doc_id = chunk.get("document_id")
-        page_num = chunk.get("page_number")
-        source_pages = chunk.get("source_pages") or ([page_num] if page_num is not None else [])
-        section = chunk.get("section")
-        key = (doc_title, tuple(source_pages) if source_pages else page_num)
-        if key not in seen:
-            seen.add(key)
-            citations.append({
+        # Nếu chunk đã được gom merged citations từ các tài liệu trùng lặp
+        chunk_cits = chunk.get("citations")
+        if chunk_cits and isinstance(chunk_cits, list):
+            target_cits = chunk_cits
+        else:
+            doc_title = chunk.get("document_title") or "Tài liệu tuyển sinh"
+            doc_id = chunk.get("document_id")
+            page_num = chunk.get("page_number")
+            source_pages = chunk.get("source_pages") or ([page_num] if page_num is not None else [])
+            section = chunk.get("section")
+            target_cits = [{
                 "document_id": doc_id,
                 "document_title": doc_title,
                 "page_number": page_num,
                 "source_pages": source_pages,
                 "section": section,
-            })
+            }]
+
+        for cit in target_cits:
+            doc_title = cit.get("document_title") or "Tài liệu tuyển sinh"
+            doc_id = cit.get("document_id")
+            page_num = cit.get("page_number")
+            source_pages = cit.get("source_pages") or ([page_num] if page_num is not None else [])
+            section = cit.get("section")
+            key = (doc_title, tuple(source_pages) if source_pages else page_num)
+            if key not in seen:
+                seen.add(key)
+                citations.append({
+                    "document_id": doc_id,
+                    "document_title": doc_title,
+                    "page_number": page_num,
+                    "source_pages": source_pages,
+                    "section": section,
+                })
     return citations
 
 

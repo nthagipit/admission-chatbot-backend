@@ -1,3 +1,4 @@
+from enum import unique
 from typing import TYPE_CHECKING
 from sqlalchemy import ForeignKey, String, Boolean, Integer, Text
 from sqlalchemy.orm import mapped_column,relationship, Mapped
@@ -14,7 +15,7 @@ class KnowledgeDocument(BaseModel):
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     file_path: Mapped[str] = mapped_column(String(255), nullable=False)
     status: Mapped[str] = mapped_column(String(50), nullable=False)
-
+    file_hash: Mapped[str| None] = mapped_column(String(64), unique=True, nullable=True, index=True)
     enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     file_size: Mapped[int | None] = mapped_column(Integer, nullable=True)
     total_pages: Mapped[int | None] = mapped_column(Integer, nullable=True)

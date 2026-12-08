@@ -1,4 +1,6 @@
 
+from app.rag.v2.service import answer_with_v2, stream_answer_with_v2
+from app.core.config import settings
 from app.db.base import SessionLocal
 from app.schemas.conversation_schema import AdminConversationDetailSchema
 from app.utils.pagination import paginate
@@ -6,8 +8,8 @@ from sqlalchemy import or_
 from sqlalchemy import func
 from app.enums.user_enum import MessageRole
 from app.models.message_model import Message
-from app.rag.generation.generator import generate_answer, extract_citations, generate_answer_stream
-from app.rag.retrieval.retriever import search_similar_chunks
+from app.rag.v1.generation.generator import generate_answer, extract_citations, generate_answer_stream
+from app.rag.v1.retrieval.retriever import search_similar_chunks
 from app.models.conversation_model import Conversation
 from app.core.exception import AppException
 from app.models.user_model import User
@@ -89,6 +91,49 @@ def delete_conversation(conversation_id: int, db: Session):
         logger.error(f"Delete conversation failed: {str(e)}", exc_info=True)
         raise AppException(status_code=400, message='Delete conversation failed')
 
+DEFAULT_HISTORY_LIMIT = 6
+DEFAULT_HISTORY_MAX_CHARS = 400
+
+
+def _load_recent_chat_history(
+    db: Session,
+    conversation_id: str,
+    *,
+    limit: int = DEFAULT_HISTORY_LIMIT,
+    max_chars_per_message: int = DEFAULT_HISTORY_MAX_CHARS,
+    exclude_message_id: str | None = None,
+) -> list[dict[str, str]]:
+    """
+    Lấy tối đa `limit` tin nhắn gần nhất (role user/assistant) thuộc đúng `conversation_id`,
+    loại trừ tin nhắn hiện tại, truy vấn DESC rồi đảo lại thành thứ tự thời gian tăng dần.
+    """
+    query = (
+        db.query(Message)
+        .filter(Message.conversation_id == conversation_id)
+        .filter(Message.role.in_([MessageRole.USER, MessageRole.ASSISTANT]))
+    )
+    if exclude_message_id is not None:
+        query = query.filter(Message.id != exclude_message_id)
+
+    rows = (
+        query.order_by(Message.created_at.desc(), Message.id.desc())
+        .limit(limit)
+        .all()
+    )
+
+    history: list[dict[str, str]] = []
+    for msg in reversed(rows):
+        role_val = msg.role.value if hasattr(msg.role, "value") else str(msg.role)
+        content = " ".join(str(msg.content or "").split())
+        if not content:
+            continue
+        if len(content) > max_chars_per_message:
+            content = content[: max_chars_per_message - 3].rstrip() + "..."
+        history.append({"role": role_val, "content": content})
+
+    return history
+
+
 def response_message(query_text:str, conversation_id: str, db: Session):
     try:
         user_message = Message(
@@ -101,13 +146,24 @@ def response_message(query_text:str, conversation_id: str, db: Session):
         db.commit()
         db.refresh(user_message)
 
+        if settings.RAG_VERSION == "v2":
+            chat_history = _load_recent_chat_history(
+                db,
+                conversation_id,
+                exclude_message_id=user_message.id,
+            )
+            result = answer_with_v2(
+                query_text,
+                db,
+                top_k=6,
+                chat_history=chat_history,
+            )
+        else:
+            logger.info("1. Started retrieving")
+            chunks = search_similar_chunks(query_text, db, top_k=4)
 
-        
-        logger.info("1. Started retrieving")
-        chunks = search_similar_chunks(query_text, db, top_k=4)
-
-        logger.info("2. Calling LLM in generator.py...")
-        result = generate_answer(query_text, chunks)
+            logger.info("2. Calling LLM in generator.py...")
+            result = generate_answer(query_text, chunks)
 
         assistant_message = Message(
             conversation_id=conversation_id,
@@ -221,16 +277,32 @@ def stream_response_message(query_text: str, conversation_id: str):
         )
         db.add(user_message)
         db.commit()
+        db.refresh(user_message)
 
-        chunks = search_similar_chunks(query_text, db, top_k=4)
-        citations = extract_citations(chunks)
+        if settings.RAG_VERSION == "v2":
+            chat_history = _load_recent_chat_history(
+                db,
+                conversation_id,
+                exclude_message_id=user_message.id,
+            )
+            citations, token_stream = stream_answer_with_v2(
+                query_text,
+                db,
+                top_k=6,
+                chat_history=chat_history,
+            )
+        else:
+            chunks = search_similar_chunks(query_text, db, top_k=4)
+            citations = extract_citations(chunks)
+            token_stream = generate_answer_stream(query_text, chunks)
+
 
         # Send event 'citations' for Frontend show origin
         yield f"data: {json.dumps({'type': 'citations', 'data': citations}, ensure_ascii=False)}\n\n"
 
         # Stream each token from LLM
         full_answer = []
-        for token in generate_answer_stream(query_text, chunks):
+        for token in token_stream:
             full_answer.append(token)
             yield f"data: {json.dumps({'type': 'token', 'data': token}, ensure_ascii=False)}\n\n"
         

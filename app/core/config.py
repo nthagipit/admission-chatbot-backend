@@ -26,6 +26,8 @@ class Settings:
     SUPABASE_SECRET_KEY: str = os.getenv("SUPABASE_SECRET_KEY", "")
     SUPABASE_BUCKET_NAME: str = os.getenv("SUPABASE_BUCKET_NAME", "admissions-documents")
     COOKIE_SECURE: bool = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+    MAX_UPLOAD_FILE_SIZE_MB: int = int(os.getenv("MAX_UPLOAD_FILE_SIZE_MB", "20"))
+    RAG_VERSION: str = os.getenv("RAG_VERSION", "v1").strip().lower()
 
 
 settings = Settings()

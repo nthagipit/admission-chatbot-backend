@@ -12,7 +12,9 @@ from app.db.base import DATABASE_URL, DATABASE_URL_NEON
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-config.set_main_option("sqlalchemy.url", DATABASE_URL)
+_configured_url = config.get_main_option("sqlalchemy.url")
+if not _configured_url or _configured_url == "driver://user:pass@localhost/dbname":
+    config.set_main_option("sqlalchemy.url", DATABASE_URL_NEON)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
