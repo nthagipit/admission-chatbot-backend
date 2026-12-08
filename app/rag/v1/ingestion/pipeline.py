@@ -1,8 +1,8 @@
 
-from app.rag.ingestion.embedding import embedder
+from app.rag.v1.embedding.embedding import embedder
 from app.models.document_chunk_model import DocumentChunk
-from app.rag.ingestion.chunking import chunk_documents, blocks_to_docs
-from app.rag.ingestion.pdf_extractor import extract_pdf
+from app.rag.v1.ingestion.chunking import chunk_documents, blocks_to_docs
+from app.rag.v1.ingestion.pdf_extractor import extract_pdf
 from app.models.knowledge_document_model import KnowledgeDocument
 from app.core.security import hash_password
 from app.models.user_model import User

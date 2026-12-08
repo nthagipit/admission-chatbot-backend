@@ -22,3 +22,4 @@ supabase
 python-multipart
 google-auth
 requests
+pytest

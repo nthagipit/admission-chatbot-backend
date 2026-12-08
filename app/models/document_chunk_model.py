@@ -12,6 +12,7 @@ class DocumentChunk(BaseModel):
     chunk_index : Mapped[int] = mapped_column(Integer, nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     embedding: Mapped[Vector] = mapped_column(Vector(768), nullable=False)
+    embedding_text: Mapped[str | None] = mapped_column(Text,nullable=True)
     chunk_metadata: Mapped[dict] = mapped_column("metadata",JSONB, nullable=False)
     document: Mapped["KnowledgeDocument"] = relationship(back_populates = 'chunks')
 

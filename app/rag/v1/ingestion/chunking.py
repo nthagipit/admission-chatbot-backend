@@ -13,11 +13,104 @@ logger = logging.getLogger(__name__)
 # 1. Adapter: extract_pdf() blocks -> doc list
 # ──────────────────────────────────────────────────────────────────
 
+def _merge_multi_tier_headers(header_rows: list[list[str]]) -> list[str]:
+    """
+    Gộp các tầng header phân cấp (ví dụ: Tầng 1 'Năm 2025', Tầng 2 'Điểm trúng tuyển')
+    thành một hàng header phẳng duy nhất: 'Năm 2025 - Điểm trúng tuyển'.
+    """
+    if not header_rows:
+        return []
+    if len(header_rows) == 1:
+        return list(header_rows[0])
+
+    col_count = max(len(r) for r in header_rows)
+    merged_header = []
+
+    # Forward-fill tầng 1 cho các cột bị merge ngang
+    top_row = list(header_rows[0])
+    while len(top_row) < col_count:
+        top_row.append("")
+    
+    current_parent = ""
+    filled_top = []
+    for cell in top_row:
+        c_str = cell.strip()
+        if c_str:
+            current_parent = c_str
+        filled_top.append(current_parent)
+
+    # Gộp với tầng dưới
+    for c_idx in range(col_count):
+        parts = []
+        parent = filled_top[c_idx]
+        
+        # Các tầng con bên dưới
+        sub_parts = []
+        for hr in header_rows[1:]:
+            val = hr[c_idx].strip() if c_idx < len(hr) else ""
+            if val and val != parent and val not in sub_parts:
+                sub_parts.append(val)
+                
+        if parent:
+            parts.append(parent)
+        parts.extend(sub_parts)
+        
+        # Tạo tên cột gộp
+        col_name = " - ".join(parts) if parts else f"Cột {c_idx + 1}"
+        merged_header.append(col_name)
+
+    return merged_header
+
+
+def _forward_fill_entity_rows(data_rows: list[list[str]]) -> list[list[str]]:
+    """
+    Điền khuyết thực thể (Entity Forward-Fill):
+    Trong bảng tuyển sinh (như Mục 11 Điểm chuẩn hoặc Mục 4 Chỉ tiêu),
+    khi một ngành có nhiều phương thức xét tuyển, các hàng phía dưới thường
+    bỏ trống cột TT, Mã xét tuyển và Tên ngành.
+    Hàm này tự động điền Mã xét tuyển và Tên ngành từ hàng trên xuống nếu hàng hiện tại
+    chỉ chứa tên phương thức hoặc điểm số.
+    """
+    if not data_rows:
+        return []
+
+    filled_rows = []
+    last_tt = ""
+    last_ma = ""
+    last_ten = ""
+
+    for row in data_rows:
+        r = list(row)
+        # Giả định cột 0: TT, cột 1: Mã xét tuyển, cột 2: Tên ngành
+        c_tt = r[0].strip() if len(r) > 0 else ""
+        c_ma = r[1].strip() if len(r) > 1 else ""
+        c_ten = r[2].strip() if len(r) > 2 else ""
+
+        # Kiểm tra xem hàng này có phải là hàng mới có Mã/Tên ngành không
+        if c_ma or (c_ten and len(c_ten) > 3 and not c_ten.startswith("100") and not c_ten.startswith("200")):
+            last_tt = c_tt
+            last_ma = c_ma
+            last_ten = c_ten
+        else:
+            # Hàng con bị trống Mã/Tên nhưng có dữ liệu ở các cột sau (ví dụ Phương thức, Điểm)
+            has_other_data = any(cell.strip() for cell in r[3:])
+            if has_other_data and (last_ma or last_ten):
+                if len(r) > 0 and not r[0].strip():
+                    r[0] = last_tt
+                if len(r) > 1 and not r[1].strip():
+                    r[1] = last_ma
+                if len(r) > 2 and not r[2].strip():
+                    r[2] = last_ten
+
+        filled_rows.append(r)
+
+    return filled_rows
+
+
 def _extract_chain_headers(blocks: list[dict[str, Any]]) -> dict[str, list[list[str]]]:
     """
     Xác định header gốc cho từng table_chain_id từ block đầu tiên của chuỗi có header hợp lệ.
-    Bảo toàn cấu trúc header nhiều tầng (nếu có).
-    Không làm thay đổi rows_raw hay cấu trúc dữ liệu gốc của blocks.
+    Tự động phát hiện và nhận diện cả hàng sub-header (ví dụ chứa Số lượng, Điểm trúng tuyển).
     """
     chain_headers: dict[str, list[list[str]]] = {}
     for block in blocks:
@@ -35,9 +128,16 @@ def _extract_chain_headers(blocks: list[dict[str, Any]]) -> dict[str, list[list[
             continue
 
         headers = []
-        for row, meta in zip(rows, row_meta):
+        for r_idx, (row, meta) in enumerate(zip(rows, row_meta)):
             if meta.get('is_header'):
                 headers.append(list(row))
+            elif r_idx == 1 and len(rows) > 1:
+                # Kiểm tra xem hàng thứ 2 có phải là sub-header (chứa các từ khóa cột đặc trưng)
+                row_text = " ".join(row).lower()
+                sub_keywords = ("số lượng", "số nhập học", "điểm trúng tuyển", "chỉ tiêu", "thang điểm")
+                if any(k in row_text for k in sub_keywords):
+                    headers.append(list(row))
+                    meta['is_header'] = True
 
         if headers:
             chain_headers[chain_id] = headers
@@ -56,10 +156,20 @@ def _rows_to_markdown(
     header_rows: list[list[str]] = []
     data_rows: list[list[str]] = []
 
+    # Nhận diện sub-header ở hàng 1 nếu có
     if row_metadata:
-        for row, meta in zip(rows, row_metadata):
+        for r_idx, (row, meta) in enumerate(zip(rows, row_metadata)):
             if meta.get('is_header'):
                 header_rows.append(list(row))
+            elif r_idx == 1 and not header_rows:
+                header_rows.append(list(row))
+            elif r_idx == 1 and len(header_rows) == 1:
+                # Kiểm tra hàng thứ 2 có phải sub-header
+                row_text = " ".join(row).lower()
+                if any(k in row_text for k in ("số lượng", "số nhập học", "điểm trúng tuyển", "chỉ tiêu", "thang điểm")):
+                    header_rows.append(list(row))
+                else:
+                    data_rows.append(list(row))
             else:
                 data_rows.append(list(row))
     else:
@@ -68,10 +178,8 @@ def _rows_to_markdown(
     # 1. Kế thừa header từ chuỗi bảng nếu block này không có header riêng
     if not header_rows and inherited_headers:
         header_rows = [list(hr) for hr in inherited_headers]
-        # data_rows giữ nguyên toàn bộ rows hiện tại (không lấy rows[0] làm header)
 
-    # 2. Xử lý an toàn khi hoàn toàn không có header hợp lệ:
-    # Không tự ý lấy hàng dữ liệu đầu tiên làm header; áp dụng generic column names
+    # 2. Xử lý an toàn khi hoàn toàn không có header hợp lệ
     if not header_rows:
         col_count = max((len(r) for r in data_rows), default=1)
         header_rows = [[f'Cột {i + 1}' for i in range(col_count)]]
@@ -81,7 +189,12 @@ def _rows_to_markdown(
             header_rows[0],
         )
 
-    col_count = max((len(r) for r in header_rows + data_rows), default=1)
+    # 3. Gộp multi-tier header thành 1 hàng duy nhất giàu ngữ cảnh
+    flat_header = _merge_multi_tier_headers(header_rows)
+    col_count = max(len(flat_header), max((len(r) for r in data_rows), default=1))
+
+    # 4. Forward-fill Tên ngành/Mã ngành cho các hàng con
+    data_rows = _forward_fill_entity_rows(data_rows)
 
     def render_row(r: list[str]) -> str:
         cells = list(r)
@@ -92,8 +205,7 @@ def _rows_to_markdown(
         return '| ' + ' | '.join(cells) + ' |'
 
     lines = []
-    for hr in header_rows:
-        lines.append(render_row(hr))
+    lines.append(render_row(flat_header))
     lines.append('| ' + ' | '.join(['---'] * col_count) + ' |')
     for dr in data_rows:
         lines.append(render_row(dr))
