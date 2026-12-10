@@ -19,6 +19,29 @@ import json
 
 logger = logging.getLogger("app.services.conversation_service")
 
+DEFAULT_HISTORY_LIMIT = 6
+DEFAULT_HISTORY_MAX_CHARS = 400
+
+def _get_owned_conversation(
+    conversation_id: str,
+    user_id: str,
+    db: Session,
+    *,
+    with_messages: bool = False
+) -> Conversation:
+    query = db.query(Conversation)
+    if with_messages:
+        query = query.options(joinedload(Conversation.messages))
+    conversation = (
+        query.filter(
+            Conversation.id == conversation_id,
+            Conversation.user_id == user_id,
+        ).first()
+    )
+    if not conversation:
+        raise AppException(status_code=404, message="Conversation not found")
+    return conversation
+
 def create_conversation(user_id: int, title: str, db: Session):
     try:
         conversation = Conversation(
@@ -37,24 +60,23 @@ def create_conversation(user_id: int, title: str, db: Session):
 
 def get_all_conversations(user_id: int, db: Session):
     try:
-        conversations = db.query(Conversation).filter(Conversation.user_id == user_id).all()
-        return conversations
+        return (
+            db.query(Conversation)
+            .filter(Conversation.user_id == user_id)
+            .order_by(Conversation.updated_at.desc())
+            .all())
     except AppException:
         raise
     except Exception as e:
         logger.error(f"Get user failed: {str(e)}", exc_info=True)
         raise AppException(status_code=400, message='Get user failed')
 
-def get_conversation_by_id(conversation_id: int, db: Session):
+def get_conversation_by_id(conversation_id: int, user_id: str, db: Session):
     try:
-        conversation = (
-            db.query(Conversation)
-            .options(joinedload(Conversation.messages))
-            .filter(Conversation.id == conversation_id)
-            .first()
+        conversation = _get_owned_conversation(
+            conversation_id, user_id, db, with_messages=True
         )
-        if not conversation:
-            raise AppException(status_code=404, message="Conversation not found")
+        conversation.messages.sort(key=lambda m: m.created_at)
         return conversation
     except AppException:
         raise
@@ -62,11 +84,11 @@ def get_conversation_by_id(conversation_id: int, db: Session):
         logger.error(f"Get conversation failed: {str(e)}", exc_info=True)
         raise AppException(status_code=400, message='Get conversation failed')
 
-def update_conversation(conversation_id: int, title: str, db: Session):
+def update_conversation(conversation_id: int, title: str, user_id: str, db: Session):
     try:
-        conversation = db.query(Conversation).filter(Conversation.id == conversation_id).first()
-        if not conversation:
-            raise AppException(status_code=404, message="Conversation not found")
+        conversation = _get_owned_conversation(
+            conversation_id, user_id, db
+        )
         conversation.title = title
         db.commit()
         db.refresh(conversation)
@@ -74,26 +96,22 @@ def update_conversation(conversation_id: int, title: str, db: Session):
     except AppException:
         raise
     except Exception as e:
+        db.rollback()
         logger.error(f"Update conversation failed: {str(e)}", exc_info=True)
         raise AppException(status_code=400, message='Update conversation failed')
 
-def delete_conversation(conversation_id: int, db: Session):
+def delete_conversation(conversation_id: int, user_id: str, db: Session):
     try:
-        conversation = db.query(Conversation).filter(Conversation.id == conversation_id).first()
-        if not conversation:
-            raise AppException(status_code=404, message="Conversation not found")
+        conversation = _get_owned_conversation(conversation_id, user_id, db)
         db.delete(conversation)
         db.commit()
         return True
     except AppException:
         raise
     except Exception as e:
+        db.rollback()
         logger.error(f"Delete conversation failed: {str(e)}", exc_info=True)
         raise AppException(status_code=400, message='Delete conversation failed')
-
-DEFAULT_HISTORY_LIMIT = 6
-DEFAULT_HISTORY_MAX_CHARS = 400
-
 
 def _load_recent_chat_history(
     db: Session,
@@ -134,7 +152,12 @@ def _load_recent_chat_history(
     return history
 
 
-def response_message(query_text:str, conversation_id: str, db: Session):
+def response_message(query_text:str, conversation_id: str, db: Session, user_id: str | None = None):
+    if not isinstance(query_text, str) or not query_text.strip():
+        raise AppException(status_code=400, message="Question must not be empty")
+    if user_id is not None:
+        _get_owned_conversation(conversation_id, user_id, db)
+
     try:
         user_message = Message(
             conversation_id=conversation_id,

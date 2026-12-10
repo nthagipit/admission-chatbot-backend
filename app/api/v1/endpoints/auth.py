@@ -35,8 +35,6 @@ async def google_login(request: Request):
 @router.get("/google/callback")
 async def google_callback(request: Request, response: Response, db: Session = Depends(get_db)):
     try:
-        print("SESSION IN CALLBACK:", dict(request.session))
-        print("QUERY PARAMS:", dict(request.query_params))
         token = await oauth.google.authorize_access_token(request)
         user_info = token.get('userinfo')
         if not user_info:
