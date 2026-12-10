@@ -19,7 +19,7 @@ def set_refresh_cookie(response: Response,refresh_token: str):
     )
 
 def clear_refresh_cookie(response: Response):
-    response.set_cookie(
+    response.delete_cookie(
         key=REFRESH_COOKIE_NAME,
         httponly=True,
         secure=settings.COOKIE_SECURE,

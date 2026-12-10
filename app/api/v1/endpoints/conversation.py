@@ -1,3 +1,4 @@
+from app.core.exception import AppException
 from fastapi.responses import StreamingResponse
 from app.schemas.conversation_schema import SendMessageSchema
 from app.schemas.conversation_schema import AdminConversationDetailSchema
@@ -31,22 +32,22 @@ async def get_users(current_user: User = Depends(get_current_user), db: Session 
 
 @router.put("/{conversation_id}", description="Update conversation", response_model=DataResponse[ConversationSchema])
 async def update_conversation(conversation_id: str, title: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    conversation = conversation_service.update_conversation(conversation_id, title, db)
+    conversation = conversation_service.update_conversation(conversation_id, title,current_user.id, db)
     return DataResponse.custom_response("200",data=conversation, message="Conversation updated successfully")
 
-@router.delete("/{conversation_id}", description="Delete conversation", response_model=DataResponse[ConversationSchema])
+@router.delete("/{conversation_id}", description="Delete conversation", response_model=DataResponse[bool])
 async def delete_conversation(conversation_id: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    conversation = conversation_service.delete_conversation(conversation_id, db)
+    conversation = conversation_service.delete_conversation(conversation_id, current_user.id, db)
     return DataResponse.custom_response("200",data=conversation, message="Conversation deleted successfully")
 
 @router.get("/{conversation_id}/messages", description="Get messages by conversation id", response_model=DataResponse[ConversationMessagesSchema])
 async def get_conversation_by_id(conversation_id: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    conversation = conversation_service.get_conversation_by_id(conversation_id, db)
+    conversation = conversation_service.get_conversation_by_id(conversation_id, current_user.id, db)
     return DataResponse.custom_response("200",data=conversation, message="Conversation retrieved successfully")
 
 @router.post("/{conversation_id}/messages", description="Response message", response_model=DataResponse[MessageSchema])
 async def response_message(query_text:str, conversation_id: str, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    assistant_message = conversation_service.response_message(query_text, conversation_id, db)
+    assistant_message = conversation_service.response_message(query_text, conversation_id, db, current_user.id)
     return DataResponse.custom_response("200",data=assistant_message, message="Response message successfully")
 
 @router.get("/admin", description="Admin get all conversation of user", response_model=DataResponse[PageResponse[AdminConversationItemSchema]])
@@ -73,7 +74,16 @@ async def get_admin_conversation_detail(
 
 @router.post("/{conversation_id}/messages/stream", description="User: send question and receive answer  with pattern Real-time Streaming (SSE)"
 )
-async def stream_message(conversation_id: str, data: SendMessageSchema, current_user: User = Depends(get_current_user)):
+async def stream_message(
+    conversation_id: str, 
+    data: SendMessageSchema, 
+    current_user: User = Depends(get_current_user), 
+    db: Session = Depends(get_db)
+):
+    if not data.query_text or not data.query_text.strip():
+        raise AppException(status_code=400, message="Question must not be empty")
+    conversation_service._get_owned_conversation(conversation_id, current_user.id, db)
+    
     return StreamingResponse(
         conversation_service.stream_response_message(
             query_text=data.query_text,

@@ -1,4 +1,5 @@
 
+from sqlalchemy import func
 from google.auth.transport import requests
 import logging
 from google.oauth2 import id_token
@@ -17,6 +18,17 @@ from app.schemas.auth_schema import RefreshTokenResponseSchema, LoginRequestSche
 
 
 logger = logging.getLogger("app.services.auth_service")
+
+def _normalize_email(email: str) ->str:
+    return email.strip().lower()
+
+def _check_existing_user(
+    db: Session, 
+    email: str
+) ->User:
+    normalized_email = _normalize_email(email)
+    existing_user = db.query(User).filter(func.lower(User.email) == normalized_email).first()
+    return existing_user
 
 def _get_or_create_google_user(
     db: Session,
@@ -37,7 +49,7 @@ def _get_or_create_google_user(
     if user:
         return user
 
-    existing_user = db.query(User).filter(User.email == email).first()
+    existing_user = _check_existing_user(db, email)
     if existing_user:
         raise AppException(
             status_code=400,
@@ -45,7 +57,7 @@ def _get_or_create_google_user(
         )
 
     user = User(
-        email=email,
+        email=_normalize_email(email),
         provider_id=provider_id,
         auth_provider=AuthProviderEnum.GOOGLE,
         full_name=full_name,
@@ -60,7 +72,8 @@ def _get_or_create_google_user(
 
 def login (data: LoginRequestSchema, response: Response, db: Session):
     try:
-        user = db.query(User).filter(User.email == data.email).first()
+        
+        user = _check_existing_user(db, data.email)
 
         if not user or not user.password_hash:
             raise AppException(
@@ -86,7 +99,7 @@ def login (data: LoginRequestSchema, response: Response, db: Session):
 
 def register(data: RegisterRequestSchema, response: Response, db: Session):
     try:
-        user = db.query(User).filter(User.email == data.email).first()
+        user = _check_existing_user(db, data.email)
 
         if user:
             logger.warning(f"Failed register attempt for email: {data.email}")
@@ -96,7 +109,7 @@ def register(data: RegisterRequestSchema, response: Response, db: Session):
 
         new_user = User(
             full_name=data.full_name,
-            email=data.email,
+            email=_normalize_email(data.email),
             password_hash=hashed_password,
             auth_provider = AuthProviderEnum.LOCAL
         )
@@ -165,7 +178,7 @@ def google_login(user_info: dict, response: Response, db: Session):
 def refresh_access_token( request: Request, response: Response, db: Session):
     token = request.cookies.get(REFRESH_COOKIE_NAME)
     if not token:
-        raise AppException(status_code=401, message="Refresh token nor found in cookie")
+        raise AppException(status_code=401, message="Refresh token not found in cookie")
 
     payload = verify_refresh_token(token)
     if not payload:
@@ -195,20 +208,23 @@ def logout(response: Response):
     return DataResponse.custom_response(code="200",data =None, message="Logout successfully")
 
 def google_login_mobile(body: GoogleLoginRequest, response: Response, db: Session):
+    
     try:
         id_info = id_token.verify_oauth2_token(
             body.id_token,
             requests.Request(),
             audience=[settings.GOOGLE_CLIENT_ID, settings.GOOGLE_IOS_CLIENT_ID]
         )
+        if not id_info.get("email_verified"):
+            raise AppException(status_code=401, message="Google email has not been verified")
 
         email = id_info.get("email")
         full_name = id_info.get("name", "")
         avatar_url = id_info.get("picture", None)
         provider_id = id_info.get("sub")
 
-        if not email:
-            raise AppException(status_code=400, message="Don't get email from google account")
+        if not email or not provider_id:
+            raise AppException(status_code=400, message="Invalid Google user info")
         
         user = _get_or_create_google_user(
             db=db,

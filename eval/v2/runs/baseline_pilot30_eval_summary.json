@@ -1,0 +1,2421 @@
+{
+  "schema_version": "v2.eval.retrieval_report.1",
+  "document_id": "7327c32d-e085-4382-bdaf-7d7ccdadb8ca",
+  "raw_run_id": "baseline_20261206_171504",
+  "scope": "pilot",
+  "include_needs_review": true,
+  "evaluated_total": 30,
+  "evidence_bearing_count": 27,
+  "no_evidence_count": 3,
+  "overall": {
+    "count": 27,
+    "strict": {
+      "@3": {
+        "hit": 0.5925925925925926,
+        "recall": 0.45105820105820105,
+        "mrr": 0.48148148148148157,
+        "precision": 0.2839506172839506
+      },
+      "@5": {
+        "hit": 0.6666666666666666,
+        "recall": 0.5881834215167548,
+        "mrr": 0.4981481481481482,
+        "precision": 0.23703703703703713
+      },
+      "@10": {
+        "hit": 0.7777777777777778,
+        "recall": 0.7777777777777778,
+        "mrr": 0.5149029982363316,
+        "precision": 0.16666666666666666
+      }
+    },
+    "lenient": {
+      "@3": {
+        "hit": 0.9629629629629629,
+        "recall": 0.46794532627865953,
+        "mrr": 0.8765432098765431,
+        "precision": 0.654320987654321
+      },
+      "@5": {
+        "hit": 0.9629629629629629,
+        "recall": 0.6281158142269254,
+        "mrr": 0.8765432098765431,
+        "precision": 0.5703703703703704
+      },
+      "@10": {
+        "hit": 1.0,
+        "recall": 1.0,
+        "mrr": 0.8811728395061728,
+        "precision": 0.48148148148148157
+      }
+    },
+    "evidence_groups_subset": {
+      "count": 20,
+      "metrics": {
+        "@3": {
+          "multi_recall": 0.7333333333333333,
+          "full_coverage": 0.6
+        },
+        "@5": {
+          "multi_recall": 0.875,
+          "full_coverage": 0.85
+        },
+        "@10": {
+          "multi_recall": 0.9,
+          "full_coverage": 0.85
+        }
+      }
+    }
+  },
+  "by_category": {
+    "Học phí": {
+      "count": 5,
+      "strict": {
+        "@3": {
+          "hit": 0.8,
+          "recall": 0.5666666666666667,
+          "mrr": 0.6666666666666667,
+          "precision": 0.26666666666666666
+        },
+        "@5": {
+          "hit": 0.8,
+          "recall": 0.7333333333333333,
+          "mrr": 0.6666666666666667,
+          "precision": 0.24000000000000005
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.7000000000000001,
+          "precision": 0.18000000000000002
+        }
+      },
+      "lenient": {
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.32,
+          "mrr": 1.0,
+          "precision": 0.5999999999999999
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.5111111111111111,
+          "mrr": 1.0,
+          "precision": 0.6000000000000001
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.56
+        }
+      },
+      "evidence_groups_subset": {
+        "count": 4,
+        "metrics": {
+          "@3": {
+            "multi_recall": 0.75,
+            "full_coverage": 0.5
+          },
+          "@5": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          },
+          "@10": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          }
+        }
+      }
+    },
+    "Điểm chuẩn": {
+      "count": 4,
+      "strict": {
+        "@3": {
+          "hit": 0.5,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "precision": 0.16666666666666666
+        },
+        "@5": {
+          "hit": 0.5,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "precision": 0.1
+        },
+        "@10": {
+          "hit": 0.75,
+          "recall": 0.75,
+          "mrr": 0.5357142857142857,
+          "precision": 0.125
+        }
+      },
+      "lenient": {
+        "@3": {
+          "hit": 0.75,
+          "recall": 0.45238095238095233,
+          "mrr": 0.5833333333333334,
+          "precision": 0.3333333333333333
+        },
+        "@5": {
+          "hit": 0.75,
+          "recall": 0.5238095238095237,
+          "mrr": 0.5833333333333334,
+          "precision": 0.30000000000000004
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.6145833333333334,
+          "precision": 0.3
+        }
+      },
+      "evidence_groups_subset": {
+        "count": 4,
+        "metrics": {
+          "@3": {
+            "multi_recall": 0.5,
+            "full_coverage": 0.5
+          },
+          "@5": {
+            "multi_recall": 0.5,
+            "full_coverage": 0.5
+          },
+          "@10": {
+            "multi_recall": 0.625,
+            "full_coverage": 0.5
+          }
+        }
+      }
+    },
+    "Mã ngành": {
+      "count": 4,
+      "strict": {
+        "@3": {
+          "hit": 0.5,
+          "recall": 0.3125,
+          "mrr": 0.3333333333333333,
+          "precision": 0.3333333333333333
+        },
+        "@5": {
+          "hit": 0.75,
+          "recall": 0.5,
+          "mrr": 0.3833333333333333,
+          "precision": 0.3
+        },
+        "@10": {
+          "hit": 0.75,
+          "recall": 0.75,
+          "mrr": 0.3833333333333333,
+          "precision": 0.2
+        }
+      },
+      "lenient": {
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.5333333333333333,
+          "mrr": 1.0,
+          "precision": 0.8333333333333334
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.7291666666666666,
+          "mrr": 1.0,
+          "precision": 0.7
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.525
+        }
+      },
+      "evidence_groups_subset": {
+        "count": 3,
+        "metrics": {
+          "@3": {
+            "multi_recall": 0.6666666666666666,
+            "full_coverage": 0.6666666666666666
+          },
+          "@5": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          },
+          "@10": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          }
+        }
+      }
+    },
+    "Chỉ tiêu": {
+      "count": 5,
+      "strict": {
+        "@3": {
+          "hit": 0.8,
+          "recall": 0.6857142857142857,
+          "mrr": 0.6,
+          "precision": 0.4666666666666666
+        },
+        "@5": {
+          "hit": 0.8,
+          "recall": 0.7428571428571429,
+          "mrr": 0.6,
+          "precision": 0.36
+        },
+        "@10": {
+          "hit": 0.8,
+          "recall": 0.8,
+          "mrr": 0.6,
+          "precision": 0.22000000000000003
+        }
+      },
+      "lenient": {
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.45500000000000007,
+          "mrr": 0.9,
+          "precision": 0.7999999999999999
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.6849999999999999,
+          "mrr": 0.9,
+          "precision": 0.72
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.9,
+          "precision": 0.5800000000000001
+        }
+      },
+      "evidence_groups_subset": {
+        "count": 4,
+        "metrics": {
+          "@3": {
+            "multi_recall": 0.875,
+            "full_coverage": 0.75
+          },
+          "@5": {
+            "multi_recall": 0.875,
+            "full_coverage": 0.75
+          },
+          "@10": {
+            "multi_recall": 0.875,
+            "full_coverage": 0.75
+          }
+        }
+      }
+    },
+    "Phương thức xét tuyển": {
+      "count": 5,
+      "strict": {
+        "@3": {
+          "hit": 0.4,
+          "recall": 0.3,
+          "mrr": 0.4,
+          "precision": 0.2
+        },
+        "@5": {
+          "hit": 0.4,
+          "recall": 0.3,
+          "mrr": 0.4,
+          "precision": 0.12000000000000002
+        },
+        "@10": {
+          "hit": 0.6,
+          "recall": 0.6,
+          "mrr": 0.42857142857142855,
+          "precision": 0.12
+        }
+      },
+      "lenient": {
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.44333333333333336,
+          "mrr": 0.8666666666666666,
+          "precision": 0.5333333333333333
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.5333333333333333,
+          "mrr": 0.8666666666666666,
+          "precision": 0.43999999999999995
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.8666666666666666,
+          "precision": 0.5
+        }
+      },
+      "evidence_groups_subset": {
+        "count": 2,
+        "metrics": {
+          "@3": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          },
+          "@5": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          },
+          "@10": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          }
+        }
+      }
+    },
+    "Tổng hợp đa tài liệu": {
+      "count": 4,
+      "strict": {
+        "@3": {
+          "hit": 0.5,
+          "recall": 0.29166666666666663,
+          "mrr": 0.3333333333333333,
+          "precision": 0.25
+        },
+        "@5": {
+          "hit": 0.75,
+          "recall": 0.75,
+          "mrr": 0.3958333333333333,
+          "precision": 0.3
+        },
+        "@10": {
+          "hit": 0.75,
+          "recall": 0.75,
+          "mrr": 0.3958333333333333,
+          "precision": 0.15
+        }
+      },
+      "lenient": {
+        "@3": {
+          "hit": 1.0,
+          "recall": 0.65,
+          "mrr": 0.875,
+          "precision": 0.8333333333333334
+        },
+        "@5": {
+          "hit": 1.0,
+          "recall": 0.825,
+          "mrr": 0.875,
+          "precision": 0.65
+        },
+        "@10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.875,
+          "precision": 0.375
+        }
+      },
+      "evidence_groups_subset": {
+        "count": 3,
+        "metrics": {
+          "@3": {
+            "multi_recall": 0.7222222222222222,
+            "full_coverage": 0.3333333333333333
+          },
+          "@5": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          },
+          "@10": {
+            "multi_recall": 1.0,
+            "full_coverage": 1.0
+          }
+        }
+      }
+    }
+  },
+  "similarity_comparison": {
+    "evidence_bearing_top1": {
+      "count": 27,
+      "mean": 0.7343887769056096,
+      "median": 0.7387514930591436,
+      "p90": 0.7659898798477848,
+      "max": 0.7818454764073519
+    },
+    "no_evidence_top1": {
+      "count": 3,
+      "mean": 0.6927528439439147,
+      "median": 0.6867954339622093,
+      "p90": 0.705810600532773,
+      "max": 0.7105643921754139
+    }
+  },
+  "failure_cases": [
+    {
+      "question_id": "Q001",
+      "category": "Học phí",
+      "question": "Học phí ngành Công nghệ thông tin năm 2026 là bao nhiêu?",
+      "labeling_status": "labeled",
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 4,
+      "first_relevant_rank": 6,
+      "top1_similarity": 0.7704037701602311,
+      "failure_type": "low_rank_outside_top3"
+    },
+    {
+      "question_id": "Q023",
+      "category": "Điểm chuẩn",
+      "question": "Điểm chuẩn xét tuyển bằng kết quả thi tốt nghiệp THPT là bao nhiêu?",
+      "labeling_status": "needs_review",
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 1,
+      "first_relevant_rank": null,
+      "top1_similarity": 0.7242229848173851,
+      "failure_type": "complete_miss_top10"
+    },
+    {
+      "question_id": "Q030",
+      "category": "Điểm chuẩn",
+      "question": "Tôi có thể tìm thông tin điểm chuẩn chính thức năm 2025 ở đâu?",
+      "labeling_status": "labeled",
+      "strict_relevant_count": 3,
+      "partially_relevant_count": 4,
+      "first_relevant_rank": 7,
+      "top1_similarity": 0.6720378599178156,
+      "failure_type": "missing_evidence_group"
+    },
+    {
+      "question_id": "Q041",
+      "category": "Mã ngành",
+      "question": "Mã ngành và tên ngành Công nghệ thông tin có thay đổi giữa các năm tuyển sinh không?",
+      "labeling_status": "labeled",
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 1,
+      "first_relevant_rank": 5,
+      "top1_similarity": 0.7248564578550002,
+      "failure_type": "low_rank_outside_top3"
+    },
+    {
+      "question_id": "Q045",
+      "category": "Mã ngành",
+      "question": "Danh sách đầy đủ mã ngành tuyển sinh năm 2026 gồm những ngành nào?",
+      "labeling_status": "needs_review",
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 10,
+      "first_relevant_rank": null,
+      "top1_similarity": 0.7415416903682077,
+      "failure_type": "complete_miss_top10"
+    },
+    {
+      "question_id": "Q050",
+      "category": "Chỉ tiêu",
+      "question": "Chỉ tiêu ngành Công nghệ thông tin năm 2026 có tăng so với năm 2025 không?",
+      "labeling_status": "needs_review",
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 3,
+      "first_relevant_rank": 2,
+      "top1_similarity": 0.7106067538261414,
+      "failure_type": "missing_evidence_group"
+    },
+    {
+      "question_id": "Q053",
+      "category": "Chỉ tiêu",
+      "question": "Trường có giới hạn chỉ tiêu riêng cho phương thức xét tuyển học bạ không?",
+      "labeling_status": "needs_review",
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 10,
+      "first_relevant_rank": null,
+      "top1_similarity": 0.7309156553321566,
+      "failure_type": "complete_miss_top10"
+    },
+    {
+      "question_id": "Q061",
+      "category": "Phương thức xét tuyển",
+      "question": "Năm 2026 trường có những phương thức xét tuyển nào?",
+      "labeling_status": "needs_review",
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 10,
+      "first_relevant_rank": null,
+      "top1_similarity": 0.7818454764073519,
+      "failure_type": "complete_miss_top10"
+    },
+    {
+      "question_id": "Q066",
+      "category": "Phương thức xét tuyển",
+      "question": "Trường có xét tuyển bằng kết quả kỳ thi đánh giá năng lực không?",
+      "labeling_status": "labeled",
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 6,
+      "first_relevant_rank": null,
+      "top1_similarity": 0.6868264265760039,
+      "failure_type": "complete_miss_top10"
+    },
+    {
+      "question_id": "Q080",
+      "category": "Phương thức xét tuyển",
+      "question": "Trường công bố kết quả xét tuyển và danh sách trúng tuyển ở đâu?",
+      "labeling_status": "labeled",
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 3,
+      "first_relevant_rank": 7,
+      "top1_similarity": 0.6942457142921967,
+      "failure_type": "low_rank_outside_top3"
+    },
+    {
+      "question_id": "Q095",
+      "category": "Tổng hợp đa tài liệu",
+      "question": "So sánh chỉ tiêu tuyển sinh ngành Công nghệ thông tin giữa hai năm 2025 và 2026, đồng thời cho biết điểm chuẩn các năm tương ứng.",
+      "labeling_status": "labeled",
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 2,
+      "first_relevant_rank": null,
+      "top1_similarity": 0.7623331773976442,
+      "failure_type": "complete_miss_top10"
+    },
+    {
+      "question_id": "Q100",
+      "category": "Tổng hợp đa tài liệu",
+      "question": "Hãy tổng hợp thông tin tuyển sinh năm 2026 của trường, bao gồm các phương thức xét tuyển, danh sách ngành và mã ngành, chỉ tiêu, điểm chuẩn các năm trước và học phí.",
+      "labeling_status": "labeled",
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 4,
+      "first_relevant_rank": 4,
+      "top1_similarity": 0.764304546796739,
+      "failure_type": "low_rank_outside_top3"
+    }
+  ],
+  "per_question_evidence_bearing": [
+    {
+      "question_id": "Q001",
+      "question": "Học phí ngành Công nghệ thông tin năm 2026 là bao nhiêu?",
+      "category": "Học phí",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7704037701602311,
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 4,
+      "first_relevant_rank": 6,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.16666666666666666,
+          "precision": 0.2
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "precision": 0.6666666666666666
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "precision": 0.8
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.6
+        }
+      },
+      "evidence_groups": null
+    },
+    {
+      "question_id": "Q005",
+      "question": "Học phí ngành Công nghệ thông tin thuộc nhóm ngành nào?",
+      "category": "Học phí",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7685178794243535,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 4,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.2,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.4,
+          "mrr": 1.0,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q008",
+      "question": "Sinh viên phải đóng học phí theo tín chỉ hay theo học kỳ?",
+      "category": "Học phí",
+      "answerability": "partially_answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "partial_evidence_in_document",
+      "top1_similarity": 0.690603856552338,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 2,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q011",
+      "question": "Những ngành nào có mức học phí cao nhất tại trường?",
+      "category": "Học phí",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7192078708422021,
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 7,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5555555555555556,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.9
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 2.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 0.5,
+          "full_coverage": 0.0
+        },
+        "5": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q015",
+      "question": "Mức học phí được quy định trong tài liệu nào và áp dụng từ thời điểm nào?",
+      "category": "Học phí",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7304876607365823,
+      "strict_relevant_count": 3,
+      "partially_relevant_count": 2,
+      "first_relevant_rank": 3,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "mrr": 0.3333333333333333,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "mrr": 0.3333333333333333,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "precision": 0.3
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.4,
+          "mrr": 1.0,
+          "precision": 0.6666666666666666
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.6,
+          "mrr": 1.0,
+          "precision": 0.6
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 2.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 0.5,
+          "full_coverage": 0.0
+        },
+        "5": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q016",
+      "question": "Điểm chuẩn ngành Công nghệ thông tin năm 2025 là bao nhiêu?",
+      "category": "Điểm chuẩn",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7480124458078282,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 2,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "precision": 0.6666666666666666
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q020",
+      "question": "Điểm chuẩn ngành Công nghệ thông tin có tăng so với năm 2024 không?",
+      "category": "Điểm chuẩn",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7387514930591436,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 0,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.1
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q023",
+      "question": "Điểm chuẩn xét tuyển bằng kết quả thi tốt nghiệp THPT là bao nhiêu?",
+      "category": "Điểm chuẩn",
+      "answerability": "answerable",
+      "labeling_status": "needs_review",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7242229848173851,
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 1,
+      "first_relevant_rank": null,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.125,
+          "precision": 0.1
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 0.0,
+          "multi_recall": 0.0,
+          "full_coverage": 0.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 0.0,
+          "multi_recall": 0.0,
+          "full_coverage": 0.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 0.0,
+          "multi_recall": 0.0,
+          "full_coverage": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "Q030",
+      "question": "Tôi có thể tìm thông tin điểm chuẩn chính thức năm 2025 ở đâu?",
+      "category": "Điểm chuẩn",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.6720378599178156,
+      "strict_relevant_count": 3,
+      "partially_relevant_count": 4,
+      "first_relevant_rank": 7,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.14285714285714285,
+          "precision": 0.3
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.14285714285714285,
+          "mrr": 0.3333333333333333,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.42857142857142855,
+          "mrr": 0.3333333333333333,
+          "precision": 0.6
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "precision": 0.7
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 2.0,
+          "retrieved_groups": 0.0,
+          "multi_recall": 0.0,
+          "full_coverage": 0.0
+        },
+        "5": {
+          "total_groups": 2.0,
+          "retrieved_groups": 0.0,
+          "multi_recall": 0.0,
+          "full_coverage": 0.0
+        },
+        "10": {
+          "total_groups": 2.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 0.5,
+          "full_coverage": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "Q031",
+      "question": "Mã ngành Công nghệ thông tin của trường là gì?",
+      "category": "Mã ngành",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7502605765592034,
+      "strict_relevant_count": 4,
+      "partially_relevant_count": 0,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.75,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.8
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.75,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.8
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q038",
+      "question": "Mã ngành Điện tử - Viễn thông là gì?",
+      "category": "Mã ngành",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7232765720321906,
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 2,
+      "first_relevant_rank": 3,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "precision": 0.2
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.75,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.75,
+          "mrr": 1.0,
+          "precision": 0.6
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q041",
+      "question": "Mã ngành và tên ngành Công nghệ thông tin có thay đổi giữa các năm tuyển sinh không?",
+      "category": "Mã ngành",
+      "answerability": "partially_answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7248564578550002,
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 1,
+      "first_relevant_rank": 5,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 0.2,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.2,
+          "precision": 0.2
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.3333333333333333,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 0.0,
+          "multi_recall": 0.0,
+          "full_coverage": 0.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q045",
+      "question": "Danh sách đầy đủ mã ngành tuyển sinh năm 2026 gồm những ngành nào?",
+      "category": "Mã ngành",
+      "answerability": "answerable",
+      "labeling_status": "needs_review",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7415416903682077,
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 10,
+      "first_relevant_rank": null,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.3,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0
+        }
+      },
+      "evidence_groups": null
+    },
+    {
+      "question_id": "Q046",
+      "question": "Chỉ tiêu tuyển sinh ngành Công nghệ thông tin năm 2026 là bao nhiêu?",
+      "category": "Chỉ tiêu",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7560270574076751,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 1,
+      "first_relevant_rank": 2,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.2
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q050",
+      "question": "Chỉ tiêu ngành Công nghệ thông tin năm 2026 có tăng so với năm 2025 không?",
+      "category": "Chỉ tiêu",
+      "answerability": "answerable",
+      "labeling_status": "needs_review",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7106067538261414,
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 3,
+      "first_relevant_rank": 2,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.6666666666666666
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.2
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.6,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.8,
+          "mrr": 1.0,
+          "precision": 0.8
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 2.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 0.5,
+          "full_coverage": 0.0
+        },
+        "5": {
+          "total_groups": 2.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 0.5,
+          "full_coverage": 0.0
+        },
+        "10": {
+          "total_groups": 2.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 0.5,
+          "full_coverage": 0.0
+        }
+      }
+    },
+    {
+      "question_id": "Q053",
+      "question": "Trường có giới hạn chỉ tiêu riêng cho phương thức xét tuyển học bạ không?",
+      "category": "Chỉ tiêu",
+      "answerability": "answerable",
+      "labeling_status": "needs_review",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7309156553321566,
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 10,
+      "first_relevant_rank": null,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.3,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0
+        }
+      },
+      "evidence_groups": null
+    },
+    {
+      "question_id": "Q056",
+      "question": "Chỉ tiêu tuyển sinh ngành Điện tử - Viễn thông là bao nhiêu?",
+      "category": "Chỉ tiêu",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7554415239262157,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 3,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 0.6666666666666666
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q060",
+      "question": "Tôi có thể xem chỉ tiêu tuyển sinh chính thức của từng ngành ở đâu?",
+      "category": "Chỉ tiêu",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7108151316642761,
+      "strict_relevant_count": 7,
+      "partially_relevant_count": 1,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.42857142857142855,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.7142857142857143,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.7
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.375,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.625,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.8
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q061",
+      "question": "Năm 2026 trường có những phương thức xét tuyển nào?",
+      "category": "Phương thức xét tuyển",
+      "answerability": "answerable",
+      "labeling_status": "needs_review",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7818454764073519,
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 10,
+      "first_relevant_rank": null,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.3,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 1.0
+        }
+      },
+      "evidence_groups": null
+    },
+    {
+      "question_id": "Q066",
+      "question": "Trường có xét tuyển bằng kết quả kỳ thi đánh giá năng lực không?",
+      "category": "Phương thức xét tuyển",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.6868264265760039,
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 6,
+      "first_relevant_rank": null,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.16666666666666666,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.16666666666666666,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.6
+        }
+      },
+      "evidence_groups": null
+    },
+    {
+      "question_id": "Q071",
+      "question": "Các tổ hợp môn xét tuyển ngành Công nghệ thông tin gồm những tổ hợp nào?",
+      "category": "Phương thức xét tuyển",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7469159659047087,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 0,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.1
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q075",
+      "question": "Thời gian đăng ký xét tuyển năm 2026 là khi nào?",
+      "category": "Phương thức xét tuyển",
+      "answerability": "partially_answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "partial_evidence_in_document",
+      "top1_similarity": 0.7502995282233056,
+      "strict_relevant_count": 4,
+      "partially_relevant_count": 0,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 0.6666666666666666
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 0.6666666666666666
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 1.0,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 1.0,
+          "retrieved_groups": 1.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q080",
+      "question": "Trường công bố kết quả xét tuyển và danh sách trúng tuyển ở đâu?",
+      "category": "Phương thức xét tuyển",
+      "answerability": "partially_answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "partial_evidence_in_document",
+      "top1_similarity": 0.6942457142921967,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 3,
+      "first_relevant_rank": 7,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.14285714285714285,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.25,
+          "mrr": 0.3333333333333333,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "precision": 0.4
+        }
+      },
+      "evidence_groups": null
+    },
+    {
+      "question_id": "Q081",
+      "question": "Ngành Công nghệ thông tin năm 2026 có mã ngành bao nhiêu, chỉ tiêu tuyển sinh bao nhiêu và học phí một tín chỉ là bao nhiêu?",
+      "category": "Tổng hợp đa tài liệu",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7271216240976357,
+      "strict_relevant_count": 2,
+      "partially_relevant_count": 2,
+      "first_relevant_rank": 3,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 0.3333333333333333,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "precision": 0.4
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.3333333333333333,
+          "precision": 0.2
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.75,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.8
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 3.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 0.6666666666666666,
+          "full_coverage": 0.0
+        },
+        "5": {
+          "total_groups": 3.0,
+          "retrieved_groups": 3.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 3.0,
+          "retrieved_groups": 3.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q086",
+      "question": "Hãy liệt kê các ngành thuộc lĩnh vực công nghệ thông tin, kèm mã ngành, chỉ tiêu và học phí tương ứng.",
+      "category": "Tổng hợp đa tài liệu",
+      "answerability": "partially_answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "partial_evidence_in_document",
+      "top1_similarity": 0.7486172764669239,
+      "strict_relevant_count": 3,
+      "partially_relevant_count": 1,
+      "first_relevant_rank": 1,
+      "strict": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.6666666666666666,
+          "mrr": 1.0,
+          "precision": 0.6666666666666666
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.6
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.3
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.75,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.8
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.4
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 4.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 0.5,
+          "full_coverage": 0.0
+        },
+        "5": {
+          "total_groups": 4.0,
+          "retrieved_groups": 4.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 4.0,
+          "retrieved_groups": 4.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q095",
+      "question": "So sánh chỉ tiêu tuyển sinh ngành Công nghệ thông tin giữa hai năm 2025 và 2026, đồng thời cho biết điểm chuẩn các năm tương ứng.",
+      "category": "Tổng hợp đa tài liệu",
+      "answerability": "answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "evidence_in_document",
+      "top1_similarity": 0.7623331773976442,
+      "strict_relevant_count": 0,
+      "partially_relevant_count": 2,
+      "first_relevant_rank": null,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "10": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "precision": 0.3333333333333333
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.5,
+          "mrr": 0.5,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.5,
+          "precision": 0.2
+        }
+      },
+      "evidence_groups": {
+        "3": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "5": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        },
+        "10": {
+          "total_groups": 2.0,
+          "retrieved_groups": 2.0,
+          "multi_recall": 1.0,
+          "full_coverage": 1.0
+        }
+      }
+    },
+    {
+      "question_id": "Q100",
+      "question": "Hãy tổng hợp thông tin tuyển sinh năm 2026 của trường, bao gồm các phương thức xét tuyển, danh sách ngành và mã ngành, chỉ tiêu, điểm chuẩn các năm trước và học phí.",
+      "category": "Tổng hợp đa tài liệu",
+      "answerability": "partially_answerable",
+      "labeling_status": "labeled",
+      "evidence_availability": "partial_evidence_in_document",
+      "top1_similarity": 0.764304546796739,
+      "strict_relevant_count": 1,
+      "partially_relevant_count": 4,
+      "first_relevant_rank": 4,
+      "strict": {
+        "3": {
+          "hit": 0.0,
+          "recall": 0.0,
+          "mrr": 0.0,
+          "precision": 0.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "precision": 0.2
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.25,
+          "precision": 0.1
+        }
+      },
+      "lenient": {
+        "3": {
+          "hit": 1.0,
+          "recall": 0.6,
+          "mrr": 1.0,
+          "precision": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 0.8,
+          "mrr": 1.0,
+          "precision": 0.8
+        },
+        "10": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0,
+          "precision": 0.5
+        }
+      },
+      "evidence_groups": null
+    }
+  ],
+  "per_question_no_evidence": [
+    {
+      "question_id": "Q026",
+      "category": "Điểm chuẩn",
+      "labeling_status": "labeled",
+      "top1_similarity": 0.6808987056941207,
+      "partially_relevant_count": 6,
+      "relevant_count": 0
+    },
+    {
+      "question_id": "Q035",
+      "category": "Mã ngành",
+      "labeling_status": "labeled",
+      "top1_similarity": 0.7105643921754139,
+      "partially_relevant_count": 5,
+      "relevant_count": 0
+    },
+    {
+      "question_id": "Q091",
+      "category": "Tổng hợp đa tài liệu",
+      "labeling_status": "labeled",
+      "top1_similarity": 0.6867954339622093,
+      "partially_relevant_count": 10,
+      "relevant_count": 0
+    }
+  ]
+}
