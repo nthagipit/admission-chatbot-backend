@@ -1,0 +1,22 @@
+services:
+  postgres-concurrency-test:
+    image: pgvector/pgvector:pg16
+    container_name: admission-chatbot-concurrency-test-db
+    environment:
+      POSTGRES_DB: admission_chatbot_concurrency_test
+      POSTGRES_USER: concurrency_test_user
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U concurrency_test_user -d admission_chatbot_concurrency_test
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - admission_concurrency_test_data:/var/lib/postgresql/data
+
+volumes:
+  admission_concurrency_test_data:
