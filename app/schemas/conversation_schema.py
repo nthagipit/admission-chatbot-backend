@@ -25,7 +25,7 @@ class AdminConversationItemSchema(BaseModel):
     user_id: str
     full_name: str
     email: str
-    avatar_url: str
+    avatar_url: str | None = None
     total_messages: int
     created_at: datetime
     updated_at: datetime
